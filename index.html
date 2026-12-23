@@ -14,6 +14,21 @@
 <link rel="stylesheet" href="./style.css">
 </head>
 <body>
+<div id="splash" class="splash" role="status" aria-label="Loading SAVE IT">
+  <svg class="splash-logo" viewBox="0 0 40 40" aria-hidden="true">
+    <rect width="40" height="40" rx="11" fill="#10B981"/>
+    <path d="M27 13c0-3-3.5-5-7.5-5C15 8 12 10.5 12 14c0 3.8 3.5 5 8 6s8 2.2 8 6.2c0 3.5-3.2 5.8-8 5.8-4.2 0-7.8-1.8-8-5" fill="none" stroke="#04130E" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  </svg>
+  <p class="splash-name">SAVE IT</p>
+  <p class="splash-tag">Build your savings, one number at a time.</p>
+  <p class="splash-hello" id="splash-hello"></p>
+  <p class="splash-credit">Concept by ROSAN</p>
+</div>
+<script>
+  window.__t0 = Date.now();
+  /* Safety net: never leave the loading screen up if something goes wrong. */
+  setTimeout(function () { var s = document.getElementById('splash'); if (s) { s.classList.add('hide'); } }, 5000);
+</script>
 <div class="wrap">
   <header class="top">
     <svg class="logo" viewBox="0 0 40 40" aria-hidden="true">
@@ -35,7 +50,13 @@
 
   <main>
     <section id="view-home" class="view" aria-label="Dashboard">
+      <p class="greeting" id="greeting"></p>
       <div class="card hero"><div id="hero-body"></div></div>
+
+      <div class="card reminder" id="backup-reminder" hidden>
+        <p id="reminder-text"></p>
+        <button class="btn primary compact" id="reminder-btn" type="button">Back up now</button>
+      </div>
 
       <div class="card progress">
         <div class="progress-head"><span>Challenge progress</span><strong id="pct">0%</strong></div>
@@ -44,6 +65,8 @@
         </div>
         <p class="muted small" id="progress-note"></p>
       </div>
+
+      <button class="card goal-mini" id="goal-mini" type="button" aria-label="Open personal goal" hidden></button>
 
       <div class="stats">
         <div class="card stat wide"><p class="k">Total deposited</p><p class="v" id="s-deposited">Rs. 0</p></div>
@@ -76,6 +99,21 @@
       <ul id="history-list" class="history"></ul>
     </section>
 
+    <section id="view-stats" class="view" aria-label="Goal and monthly stats" hidden>
+      <h2 class="section-title">Goal and stats</h2>
+      <div class="card" id="goal-card"></div>
+      <div class="card">
+        <h3>This month</h3>
+        <dl class="rows" id="this-month"></dl>
+      </div>
+      <div class="stats insights" id="insights"></div>
+      <div class="card">
+        <h3>Month by month</h3>
+        <p class="muted small" id="month-empty">Your monthly totals appear here after your first deposit.</p>
+        <ul class="months" id="month-list"></ul>
+      </div>
+    </section>
+
     <section id="view-data" class="view" aria-label="Backup and restore" hidden>
       <h2 class="section-title">Backup and restore</h2>
       <div class="card">
@@ -92,8 +130,19 @@
         <button class="btn ghost" id="btn-restore" type="button">Choose backup file</button>
       </div>
       <div class="card">
+        <h3>Your name</h3>
+        <p class="muted">SAVE IT greets you as <strong id="name-current"></strong>.</p>
+        <button class="btn ghost" id="btn-name" type="button">Change name</button>
+      </div>
+      <div class="card">
+        <h3>Share SAVE IT</h3>
+        <p class="muted">Send the app link to a friend. Their savings stay on their own phone, separate from yours.</p>
+        <button class="btn ghost" id="btn-share" type="button">Share link</button>
+      </div>
+      <div class="card">
         <h3>Where your data lives</h3>
         <p class="muted">Your records are stored in this browser, on this phone only. They are not in the cloud. Clearing browser data, uninstalling the app or switching phones erases them, so a recent backup is your safety net. Back up after each deposit session.</p>
+        <p class="small status-line" id="storage-status"></p>
       </div>
       <div class="card danger-zone">
         <h3>Reset</h3>
@@ -117,6 +166,10 @@
     <button type="button" data-view="history">
       <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
       History
+    </button>
+    <button type="button" data-view="stats">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V11M12 21V4M19 21v-7"/></svg>
+      Stats
     </button>
     <button type="button" data-view="data">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg>

@@ -8,7 +8,7 @@
  * files, and open the app twice while online. All paths are relative, so this works under any
  * GitHub Pages repository name.
  */
-const CACHE_VERSION = 'save-it-v1';
+const CACHE_VERSION = 'save-it-v2';
 
 const APP_FILES = [
   './',

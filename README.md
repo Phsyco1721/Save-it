@@ -13,6 +13,8 @@ that installs on Android as a Progressive Web App and works offline.
 - `sw.js` - the service worker that stores the app for offline use
 - `icon-192.png`, `icon-512.png`, `icon-maskable-512.png` - app icons
 
+Features: random 365 targets, flexible deposits with leftover matching, dashboard, board, history, personal goal, monthly stats, swipe between tabs, first-run name and greeting, backup and restore, share link, offline use.
+
 All paths are relative, so the app works under any GitHub Pages repository name.
 
 ## Your data
@@ -23,7 +25,7 @@ Clearing browser data, uninstalling the app or changing phones erases them. Use 
 ## Releasing an update
 
 1. Upload the changed files to GitHub.
-2. In `sw.js`, change `CACHE_VERSION` (for example `save-it-v1` to `save-it-v2`).
+2. In `sw.js`, change `CACHE_VERSION` (currently `save-it-v2`; the next release would use `save-it-v3`).
 3. Open the app twice while online. A "new version is ready" bar appears; tap Reload.
 
 Your savings data is not affected by updates.
