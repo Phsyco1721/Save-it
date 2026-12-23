@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0A1224">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="SAVE IT">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
+<link rel="apple-touch-icon" href="./icon-192.png">
+<title>SAVE IT - 365-Day Savings Challenge</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <svg class="logo" viewBox="0 0 40 40" aria-hidden="true">
+      <rect width="40" height="40" rx="11" fill="#10B981"/>
+      <path d="M27 13c0-3-3.5-5-7.5-5C15 8 12 10.5 12 14c0 3.8 3.5 5 8 6s8 2.2 8 6.2c0 3.5-3.2 5.8-8 5.8-4.2 0-7.8-1.8-8-5" fill="none" stroke="#04130E" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+    <div>
+      <h1>SAVE IT</h1>
+      <p class="muted small">365-Day Savings Challenge</p>
+    </div>
+  </header>
+
+  <div id="update-bar" class="update-bar" hidden>
+    <span>A new version of SAVE IT is ready.</span>
+    <button type="button" id="btn-update">Reload</button>
+  </div>
+
+  <div id="banner" class="banner" role="alert" hidden></div>
+
+  <main>
+    <section id="view-home" class="view" aria-label="Dashboard">
+      <div class="card hero"><div id="hero-body"></div></div>
+
+      <div class="card progress">
+        <div class="progress-head"><span>Challenge progress</span><strong id="pct">0%</strong></div>
+        <div class="bar" id="bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="Challenge progress">
+          <div id="bar-fill"></div>
+        </div>
+        <p class="muted small" id="progress-note"></p>
+      </div>
+
+      <div class="stats">
+        <div class="card stat wide"><p class="k">Total deposited</p><p class="v" id="s-deposited">Rs. 0</p></div>
+        <div class="card stat"><p class="k">Total challenge goal</p><p class="v" id="s-goal">Rs. 66,795</p></div>
+        <div class="card stat"><p class="k">Targets completed</p><p class="v" id="s-count">0 / 365</p></div>
+        <div class="card stat"><p class="k">Target value remaining</p><p class="v" id="s-remaining">Rs. 66,795</p></div>
+        <div class="card stat"><p class="k">Bonus savings</p><p class="v" id="s-bonus">Rs. 0</p></div>
+      </div>
+    </section>
+
+    <section id="view-board" class="view" aria-label="365-day board" hidden>
+      <h2 class="section-title">365-day board</h2>
+      <label class="field-label" for="search">Find a number</label>
+      <input id="search" class="input" type="text" inputmode="numeric" autocomplete="off" placeholder="1 to 365">
+      <p id="search-status" class="muted small status" aria-live="polite"></p>
+      <ul class="legend">
+        <li><span class="sw sw-open"></span>Not completed</li>
+        <li><span class="sw sw-done"></span>Completed</li>
+        <li><span class="sw sw-current"></span>Current target</li>
+      </ul>
+      <div id="grid" class="grid"></div>
+    </section>
+
+    <section id="view-history" class="view" aria-label="Deposit history" hidden>
+      <h2 class="section-title">Deposit history</h2>
+      <div id="history-empty" class="card empty">
+        <p>No deposits yet.</p>
+        <p class="muted small">Pick a target on the Home tab and make your first deposit.</p>
+      </div>
+      <ul id="history-list" class="history"></ul>
+    </section>
+
+    <section id="view-data" class="view" aria-label="Backup and restore" hidden>
+      <h2 class="section-title">Backup and restore</h2>
+      <div class="card">
+        <h3>Back up your savings</h3>
+        <p class="muted">Saves every deposit and completed target to a file on your phone. Keep a copy somewhere safe, such as Google Drive or a chat with yourself.</p>
+        <p id="backup-status" class="status-line"></p>
+        <button class="btn primary" id="btn-backup" type="button">Download backup</button>
+      </div>
+      <div class="card">
+        <h3>Restore from a backup</h3>
+        <p class="muted">Replaces the records in this app with those from a backup file. SAVE IT checks the file first and asks you to confirm.</p>
+        <input id="restore-file" type="file" accept=".json,application/json" hidden>
+        <p id="restore-msg" class="field-error" role="alert" hidden></p>
+        <button class="btn ghost" id="btn-restore" type="button">Choose backup file</button>
+      </div>
+      <div class="card">
+        <h3>Where your data lives</h3>
+        <p class="muted">Your records are stored in this browser, on this phone only. They are not in the cloud. Clearing browser data, uninstalling the app or switching phones erases them, so a recent backup is your safety net. Back up after each deposit session.</p>
+      </div>
+      <div class="card danger-zone">
+        <h3>Reset</h3>
+        <p class="muted">Erases all deposits and completed targets and starts the challenge again. You will be asked to type a word to confirm.</p>
+        <button class="btn outline-danger" id="btn-reset" type="button">Reset all data</button>
+      </div>
+    </section>
+  </main>
+</div>
+
+<nav class="nav" aria-label="Main">
+  <div class="nav-inner">
+    <button type="button" data-view="home" aria-current="page">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>
+      Home
+    </button>
+    <button type="button" data-view="board">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+      Board
+    </button>
+    <button type="button" data-view="history">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+      History
+    </button>
+    <button type="button" data-view="data">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg>
+      Backup
+    </button>
+  </div>
+</nav>
+
+<dialog id="dialog"><div id="dialog-body"></div></dialog>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<script src="./core.js"></script>
+<script src="./app.js"></script>
+</body>
+</html>
