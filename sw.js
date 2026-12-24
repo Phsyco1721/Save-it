@@ -4,11 +4,11 @@
  * that cache first. Your savings data is NOT stored here (it lives in localStorage), so updating
  * or deleting this cache never touches your records.
  *
- * TO RELEASE AN UPDATE: change CACHE_VERSION below (for example 'save-it-v2'), upload the changed
+ * TO RELEASE AN UPDATE: change CACHE_VERSION below (for example 'save-it-v3'), upload the changed
  * files, and open the app twice while online. All paths are relative, so this works under any
  * GitHub Pages repository name.
  */
-const CACHE_VERSION = 'save-it-v2';
+const CACHE_VERSION = 'save-it-v3';
 
 const APP_FILES = [
   './',

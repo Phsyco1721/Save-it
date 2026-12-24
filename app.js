@@ -472,23 +472,22 @@
 
   function renderBackupStatus() {
     const el = $('backup-status');
+    const pill = $('backup-pill');
+    const setPill = (kind, text) => { pill.className = 'pill pill-' + kind; pill.textContent = text; };
     const n = state.transactions.length;
     const lb = readLastBackup();
     if (!lb) {
       el.textContent = n
         ? 'No backup yet. Your ' + n + (n === 1 ? ' deposit exists' : ' deposits exist') + ' only on this phone.'
         : 'No backup yet.';
+      if (n) setPill('bad', 'Not backed up'); else setPill('neutral', 'Nothing to back up yet');
       return;
     }
-    const have = {};
-    state.transactions.forEach(tx => { have[tx.id] = true; });
-    const was = {};
-    lb.ids.forEach(id => { was[id] = true; });
-    const added = state.transactions.filter(tx => !was[tx.id]).length;
-    const removed = lb.ids.filter(id => !have[id]).length;
-    const changes = added + removed;
+    const changes = changesSince(lb);
     el.textContent = 'Last backup: ' + fmtDateTime(lb.at) + '. ' +
       (changes === 0 ? 'Nothing has changed since.' : changes + (changes === 1 ? ' change' : ' changes') + ' since then. Back up again soon.');
+    if (changes === 0) setPill('good', 'Backed up');
+    else setPill('warn', changes + (changes === 1 ? ' change' : ' changes') + ' not backed up');
   }
 
   function onBackup() {
@@ -624,7 +623,7 @@
 
   function renderGreeting() {
     $('greeting').textContent = state.name ? greetingWord() + ', ' + state.name : '';
-    $('name-current').textContent = state.name || 'nobody yet';
+    $('name-current').textContent = state.name || 'Not set';
   }
 
   function askName(first) {

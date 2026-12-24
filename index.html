@@ -114,41 +114,46 @@
       </div>
     </section>
 
-    <section id="view-data" class="view" aria-label="Backup and restore" hidden>
-      <h2 class="section-title">Backup and restore</h2>
-      <div class="card">
-        <h3>Back up your savings</h3>
-        <p class="muted">Saves every deposit and completed target to a file on your phone. Keep a copy somewhere safe, such as Google Drive or a chat with yourself.</p>
-        <p id="backup-status" class="status-line"></p>
-        <button class="btn primary" id="btn-backup" type="button">Download backup</button>
-      </div>
-      <div class="card">
-        <h3>Restore from a backup</h3>
-        <p class="muted">Replaces the records in this app with those from a backup file. SAVE IT checks the file first and asks you to confirm.</p>
-        <input id="restore-file" type="file" accept=".json,application/json" hidden>
+    <section id="view-data" class="view" aria-label="Backup and settings" hidden>
+      <h2 class="section-title">Backup</h2>
+
+      <div class="card safety">
+        <div class="safety-top">
+          <span class="pill pill-neutral" id="backup-pill">Checking</span>
+        </div>
+        <p id="backup-status" class="safety-text"></p>
         <p id="restore-msg" class="field-error" role="alert" hidden></p>
-        <button class="btn ghost" id="btn-restore" type="button">Choose backup file</button>
+        <input id="restore-file" type="file" accept=".json,application/json" hidden>
+        <div class="btn-row">
+          <button class="btn primary" id="btn-backup" type="button">Download backup</button>
+          <button class="btn ghost" id="btn-restore" type="button">Restore</button>
+        </div>
       </div>
-      <div class="card">
-        <h3>Your name</h3>
-        <p class="muted">SAVE IT greets you as <strong id="name-current"></strong>.</p>
-        <button class="btn ghost" id="btn-name" type="button">Change name</button>
+
+      <p class="group-label">Settings</p>
+      <div class="card list">
+        <button class="row" id="btn-name" type="button">
+          <span class="row-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg></span>
+          <span class="row-main"><span class="row-title">Your name</span><span class="row-sub" id="name-current"></span></span>
+          <svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+        </button>
+        <button class="row" id="btn-share" type="button">
+          <span class="row-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="M8.2 10.800l7.6-4.400M8.2 13.200l7.6 4.4"/></svg></span>
+          <span class="row-main"><span class="row-title">Share SAVE IT</span><span class="row-sub">Send the app link to a friend</span></span>
+          <svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+        </button>
+        <button class="row row-danger" id="btn-reset" type="button">
+          <span class="row-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg></span>
+          <span class="row-main"><span class="row-title">Reset all data</span><span class="row-sub">Asks you to type a word first</span></span>
+          <svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+        </button>
       </div>
-      <div class="card">
-        <h3>Share SAVE IT</h3>
-        <p class="muted">Send the app link to a friend. Their savings stay on their own phone, separate from yours.</p>
-        <button class="btn ghost" id="btn-share" type="button">Share link</button>
-      </div>
-      <div class="card">
-        <h3>Where your data lives</h3>
-        <p class="muted">Your records are stored in this browser, on this phone only. They are not in the cloud. Clearing browser data, uninstalling the app or switching phones erases them, so a recent backup is your safety net. Back up after each deposit session.</p>
+
+      <details class="card info">
+        <summary>How your data is stored</summary>
+        <p class="muted">Your records live in this browser, on this phone only. They are not in the cloud. Clearing browser data, uninstalling the app or switching phones erases them, so keep a recent backup, ideally after each deposit session.</p>
         <p class="small status-line" id="storage-status"></p>
-      </div>
-      <div class="card danger-zone">
-        <h3>Reset</h3>
-        <p class="muted">Erases all deposits and completed targets and starts the challenge again. You will be asked to type a word to confirm.</p>
-        <button class="btn outline-danger" id="btn-reset" type="button">Reset all data</button>
-      </div>
+      </details>
     </section>
   </main>
 </div>
